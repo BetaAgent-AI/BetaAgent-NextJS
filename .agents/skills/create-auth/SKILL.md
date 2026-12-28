@@ -21,7 +21,7 @@ Analyze the codebase to auto-detect:
 - **Framework** — Look for `next.config`, `svelte.config`, `nuxt.config`, `astro.config`, `vite.config`, or Express/Hono entry files.
 - **Database/ORM** — Look for `prisma/schema.prisma`, `drizzle.config.ts`, `package.json` deps (`pg`, `postgres`, `@neondatabase/serverless`, `mysql2`, `better-sqlite3`, `mongoose`, `mongodb`). If `drizzle.config.ts` exists, read its `dialect` field to determine the DB type (e.g., `"postgresql"` → Drizzle + Postgres). Also check which Drizzle driver is installed (`drizzle-orm/node-postgres` → `pg`, `drizzle-orm/postgres-js` → `postgres`, `drizzle-orm/neon-http` → Neon).
 - **Existing auth** — Look for existing auth libraries (`next-auth`, `lucia`, `clerk`, `supabase/auth`, `firebase/auth`) in `package.json` or imports.
-- **Package manager** — Check for `pnpm-lock.yaml`, `yarn.lock`, `bun.lockb`, or `package-lock.json`.
+- **Package manager** — Check `package.json`'s `"packageManager"` field first, then lockfiles: `bun.lock` or `bun.lockb` → Bun, `pnpm-lock.yaml` → pnpm, `yarn.lock` → Yarn, `package-lock.json` → npm. Translate every install/CLI command in this skill to the detected manager: Bun uses `bun add` / `bunx`; pnpm uses `pnpm add` / `pnpm dlx`; Yarn uses `yarn add` / `yarn dlx`; npm uses `npm install` / `npx`. The commands below are shown for Bun, which is what this project uses.
 
 Use what you find to pre-fill defaults and skip questions you can already answer.
 
@@ -92,7 +92,7 @@ After collecting answers, present a concise implementation plan as a markdown ch
 - **UI:** Custom forms
 
 ### Steps
-1. Install `better-auth` (the CLI ships as the `auth` package and is run via `npx auth@latest`, no install needed)
+1. Install `better-auth` (the CLI ships as the `auth` package and is run via `bunx auth@latest`, no install needed)
 2. Create `lib/auth.ts` with server config
 3. Create `lib/auth-client.ts` with React client
 4. Set up route handler at `app/api/auth/[...all]/route.ts`
@@ -150,7 +150,7 @@ At the end of implementation, guide users thoroughly on remaining next steps (e.
 
 ## Installation
 
-**Core:** `npm install better-auth`
+**Core:** `bun add better-auth`
 
 **Scoped packages (as needed):**
 | Package | Use case |
@@ -234,10 +234,10 @@ Add OAuth secrets as needed: `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `GOOGLE
 
 | Adapter | Command |
 |---------|---------|
-| Built-in Kysely | `npx auth@latest migrate` (applies directly) |
-| Prisma | `npx auth@latest generate --output prisma/schema.prisma` then `npx prisma migrate dev` |
-| Drizzle (dev) | `npx auth@latest generate --output src/db/auth-schema.ts` then `npx drizzle-kit push` |
-| Drizzle (prod) | `npx auth@latest generate --output src/db/auth-schema.ts` then `npx drizzle-kit generate` then `npx drizzle-kit migrate` |
+| Built-in Kysely | `bunx auth@latest migrate` (applies directly) |
+| Prisma | `bunx auth@latest generate --output prisma/schema.prisma` then `bunx prisma migrate dev` |
+| Drizzle (dev) | `bunx auth@latest generate --output src/db/auth-schema.ts` then `bunx drizzle-kit push` |
+| Drizzle (prod) | `bunx auth@latest generate --output src/db/auth-schema.ts` then `bunx drizzle-kit generate` then `bunx drizzle-kit migrate` |
 
 > **Note:** `drizzle-kit push` skips migration files and is only safe for development. Use `drizzle-kit generate` + `drizzle-kit migrate` in production.
 

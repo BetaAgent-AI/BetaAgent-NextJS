@@ -189,7 +189,7 @@ After branch creation, ask whether the user wants to update local environment cr
 Use `neon.ts` to set expiry and compute limits when `neon checkout` creates a branch. Match ephemeral branches by name. `branch.isDefault` is unset during creation.
 
 ```bash
-npm i @neon/config
+bun add @neon/config
 ```
 
 ```typescript

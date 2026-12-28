@@ -80,7 +80,7 @@ Batch yes/no relevance questions with the query shared in `state` and each candi
 Use Neon's provider with the Vercel AI SDK. Requirements:
 
 - Pick a decision model with the [Choose a Model](https://neon.com/docs/ai/skills/neon-ai-gateway/SKILL.md) command in the `neon-ai-gateway` skill, using its decision-model filter.
-- Install the tested versions: `npm install @neon/ai-sdk-provider@1.1.0 ai@7.0.133`. Decision models require AI SDK 7.0.133+; pin versions and retest upgrades while `experimental_decide` is experimental.
+- Install the tested versions: `bun add @neon/ai-sdk-provider@1.1.0 ai@7.0.133`. Decision models require AI SDK 7.0.133+; pin versions and retest upgrades while `experimental_decide` is experimental.
 - Load the same `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL` used for [embeddings](vector-search.md#prepare-embeddings); the provider handles the endpoint and credentials.
 - The AI Gateway, for both decision models and embeddings, requires prepaid AI Gateway credits, available on every Neon plan, including Free. Without them, embed documents and queries with one model from another provider and use [RRF](#rrf-example).
 

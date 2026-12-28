@@ -126,7 +126,7 @@ The simplest, most portable way to read and write objects is the [Files SDK](htt
 Install it alongside the AWS S3 peer dependencies the adapter uses internally:
 
 ```bash
-npm install files-sdk @aws-sdk/client-s3 @aws-sdk/s3-presigned-post @aws-sdk/s3-request-presigner
+bun add files-sdk @aws-sdk/client-s3 @aws-sdk/s3-presigned-post @aws-sdk/s3-request-presigner
 ```
 
 The adapter resolves its endpoint, region, and credentials from the same injected `AWS_*` env vars — pass only the bucket name:

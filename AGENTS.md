@@ -36,3 +36,13 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Package manager
+
+This project uses **Bun** (`"packageManager": "bun@1.5.0"`, lockfile `bun.lock`).
+
+- Install dependencies with `bun add`, `bun add -D`, or `bun add -g` — never `npm install`, `pnpm add`, or `yarn add`.
+- Run one-off CLIs with `bunx <package>` — never `npx`.
+- Run package scripts with `bun run <script>`.
+- Never create `package-lock.json`, `pnpm-lock.yaml`, or `yarn.lock`.
+- Skills under `.agents/skills/` may contain `npx`/`npm` examples (including generated reference docs). Translate them to the Bun equivalents above (`npx X` → `bunx X`, `npm install X` → `bun add X`, `npm install -D X` → `bun add -D X`, `npm i -g X` → `bun add -g X`).

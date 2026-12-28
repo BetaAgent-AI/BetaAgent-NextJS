@@ -181,7 +181,7 @@ When both agent tooling and project setup are needed, use authenticated `neon in
 
 If the Getting Started account check found credentials, use them. If those credentials fail to authenticate, stop and ask the user to sign in (`neon auth`). Do not create a Claimable project as a substitute for a failed existing account.
 
-If the check found no credentials and nobody can finish a browser sign-in (an unattended run, or a command waits on `Awaiting authentication in web browser`), stop waiting and create the database with `npx neon@latest claim create`. It needs no Neon account, and the user claims the project later from the claim link; the next paragraph and its reference cover the flow. Use a Neon API key instead only when the user says they already have one; they set it as `NEON_API_KEY` in the session environment rather than pasting it into chat.
+If the check found no credentials and nobody can finish a browser sign-in (an unattended run, or a command waits on `Awaiting authentication in web browser`), stop waiting and create the database with `bunx neon@latest claim create`. It needs no Neon account, and the user claims the project later from the claim link; the next paragraph and its reference cover the flow. Use a Neon API key instead only when the user says they already have one; they set it as `NEON_API_KEY` in the session environment rather than pasting it into chat.
 
 If there is no Neon account yet, **read and follow [references/claimable-neon.md](references/claimable-neon.md)** before creating anything. It has the create flow, the REST fallback when `neon claim` is missing, expiry times, which services need a claim first (`requires_claim`), and how to add Auth or the Data API. Do not run `neon init --agent` or `neon auth` on this path; those need a human Neon account. Report `project_expires_at` and any denied capabilities instead of retrying.
 
@@ -192,7 +192,7 @@ Requests for neon.new, Claimable Postgres, claimable.neon.tech, instant Postgres
 `neon.ts` is Neon's branch config and infrastructure-as-code file: declare which Neon services your project's branches should have, get type-safe env vars, and program branch settings — all in TypeScript. It's the config layer for your Neon services, and it composes with the branch-first loop below. Add it with `@neon/config`:
 
 ```bash
-npm i @neon/config
+bun add @neon/config
 ```
 
 Every project ships with Lakebase Postgres; `neon.ts` also declares `auth`, `functions`, `buckets`, `aiGateway`, and Realtime under `preview`. The Data API (`dataApi`) is a compatibility toggle, not part of a default backend. Don't replace an existing `neon.ts` wholesale with an example. Like Terraform: `neon status` shows the live config, `neon config plan` is a dry run, and `neon deploy --env <file>` applies `neon.ts` and then pulls the branch's env into your local env file.

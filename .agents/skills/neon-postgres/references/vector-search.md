@@ -45,7 +45,7 @@ Enable the AI Gateway on the branch and get `NEON_AI_GATEWAY_TOKEN` and the bare
 
 ### AI SDK (Recommended)
 
-For TypeScript apps, use Neon's `@neon/ai-sdk-provider` 1.0.0+ with the [Vercel AI SDK](https://ai-sdk.dev) (`ai`, 6+) (`npm install @neon/ai-sdk-provider ai dotenv`). The provider reads `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL` directly and sends embedding requests to `/v1/embeddings`. Load `.env` in a standalone app; Neon Functions inject the variables automatically.
+For TypeScript apps, use Neon's `@neon/ai-sdk-provider` 1.0.0+ with the [Vercel AI SDK](https://ai-sdk.dev) (`ai`, 6+) (`bun add @neon/ai-sdk-provider ai dotenv`). The provider reads `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL` directly and sends embedding requests to `/v1/embeddings`. Load `.env` in a standalone app; Neon Functions inject the variables automatically.
 
 ```typescript
 import "dotenv/config";
@@ -75,7 +75,7 @@ Neither SDK adds a model's query instruction, so the examples prepend `queryProm
 
 ### OpenAI SDK Alternative
 
-For an existing OpenAI SDK integration, install `openai` and `dotenv` (`npm install openai dotenv`) and configure the client explicitly:
+For an existing OpenAI SDK integration, install `openai` and `dotenv` (`bun add openai dotenv`) and configure the client explicitly:
 
 ```typescript
 import "dotenv/config";

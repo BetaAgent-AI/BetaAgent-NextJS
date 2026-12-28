@@ -25,7 +25,7 @@ SMS is separate: the Phone Number plugin needs an application `send.otp` webhook
 | --- | --- |
 | Auth only | `@neon/auth` |
 | Already using the combined SDK | `@neon/neon-js/auth` re-export |
-| Pre-built UI | Better Auth UI: `@better-auth-ui/react` plus shadcn/ui components (`npx shadcn add @better-auth-ui/auth`) |
+| Pre-built UI | Better Auth UI: `@better-auth-ui/react` plus shadcn/ui components (`bunx shadcn add @better-auth-ui/auth`) |
 
 Keep an existing `SupabaseAuthAdapter()` caller on that API (`signInWithPassword`, `signInWithOAuth`). Do not mix those methods into default Better Auth examples. Password hashes do not migrate from Supabase; `updateUser()` cannot change email or password; email verification needs app UI. Guide: https://neon.com/docs/auth/migrate/from-supabase.md
 
@@ -146,9 +146,9 @@ Neon hosts the auth server. Do NOT call `betterAuth()`, add a database adapter, 
 Better Auth UI 1.7. The shadcn CLI copies its components into the app; `@better-auth-ui/react` is the data layer and needs TanStack Query:
 
 ```bash
-npx shadcn@latest init                              # once, if the app has no components.json
-npx shadcn@latest add @better-auth-ui/auth          # sign-in, sign-up, password reset
-npx shadcn@latest add @better-auth-ui/user-button   # optional
+bunx shadcn@latest init                              # once, if the app has no components.json
+bunx shadcn@latest add @better-auth-ui/auth          # sign-in, sign-up, password reset
+bunx shadcn@latest add @better-auth-ui/user-button   # optional
 ```
 
 ```tsx
@@ -183,8 +183,8 @@ import { Toaster } from "@/components/ui/sonner";
 - `queryClient`, `router` and `Link` are the app's own TanStack Query client and its framework router's `push`/`replace` and `Link`; do not invent imports for them.
 - Pass the Neon `authClient` as is; it satisfies Better Auth UI's `AuthClient` type.
 - `navigate` receives the URL's `?redirectTo=` after sign-in. Validate it as above: `getSafeRedirectTo` alone returns `//host` for `/a/..//host`.
-- Install with one command and let npm resolve it: `npm i @neon/auth @better-auth-ui/core @better-auth-ui/react @tanstack/react-query`. `@neon/auth` declares the Better Auth range, so npm installs a single compatible copy. Do not pin `better-auth` or its plugins, and do not add `overrides` or `resolutions`.
-- After the last `npx shadcn add`, run `npm i better-auth@~1.7.12`. The registry items install a bare `better-auth`, which resolves to a newer prerelease and leaves two copies; this range matches `@neon/auth`.
+- Install with one command and let Bun resolve it: `bun add @neon/auth @better-auth-ui/core @better-auth-ui/react @tanstack/react-query`. `@neon/auth` declares the Better Auth range, so Bun installs a single compatible copy. Do not pin `better-auth` or its plugins, and do not add `overrides` or `resolutions`.
+- After the last `bunx shadcn add`, run `bun add better-auth@~1.7.12`. The registry items install a bare `better-auth`, which resolves to a newer prerelease and leaves two copies; this range matches `@neon/auth`.
 - Protect pages on the server (`auth.middleware()`, see [Middleware](#middleware)). Better Auth UI's `useAuthenticate` redirects while a stale signed-out session is still refetching, which sends a user who just signed up back to sign-in.
 - Render `<Toaster />`: the copied `AuthProvider` reports errors with Sonner's `toast.error()` and renders nothing itself.
 - Set `requireEmailVerification` to the branch's "Verify email at signup" setting (off by default). It decides whether sign-up shows the verify-email view.

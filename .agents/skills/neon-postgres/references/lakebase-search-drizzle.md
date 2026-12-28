@@ -23,7 +23,7 @@ Rules:
 
 ## Config
 
-`drizzle-kit generate` and `migrate` read `drizzle.config.ts`. If the connection string is in `.env`, install `dotenv` (`npm install dotenv`) and load it here. Point `dbCredentials.url` at the **direct (unpooled)** connection string:
+`drizzle-kit generate` and `migrate` read `drizzle.config.ts`. If the connection string is in `.env`, install `dotenv` (`bun add dotenv`) and load it here. Point `dbCredentials.url` at the **direct (unpooled)** connection string:
 
 ```typescript
 // drizzle.config.ts
@@ -47,7 +47,7 @@ export default defineConfig({
 Drizzle cannot express `CREATE EXTENSION`, and the `vector` column and `lakebase_ann` index below depend on `lakebase_vector`, so generate a custom migration for the extensions **first** so it runs before the schema migration:
 
 ```bash
-npx drizzle-kit generate --custom --name=lakebase_extensions
+bunx drizzle-kit generate --custom --name=lakebase_extensions
 ```
 
 ```sql
@@ -103,8 +103,8 @@ export const documents = pgTable(
 The 1024-dimensional column is an example; set it to the output dimension of your selected embedding model. Use the same model and dimensions for stored documents and queries. Postgres maintains `body_tsv`, so never write it from the app. Generate and apply the migration after the extensions migration above:
 
 ```bash
-npx drizzle-kit generate --name=lakebase_search
-npx drizzle-kit migrate
+bunx drizzle-kit generate --name=lakebase_search
+bunx drizzle-kit migrate
 ```
 
 ## BM25 Index
@@ -112,7 +112,7 @@ npx drizzle-kit migrate
 Keep the `lakebase_bm25` index out of `schema.ts`. It must be built only after the initial corpus is loaded, so its build-time statistics are meaningful (see [Full-text search](full-text-search.md)) — a schema migration would build it against an empty table. Add it in a later custom migration that runs after seeding:
 
 ```bash
-npx drizzle-kit generate --custom --name=bm25_index
+bunx drizzle-kit generate --custom --name=bm25_index
 ```
 
 ```sql
@@ -122,7 +122,7 @@ CREATE INDEX documents_body_bm25 ON documents USING lakebase_bm25 (body_tsv);
 
 ## Generate and Store Embeddings
 
-Use the [Vercel AI SDK](https://ai-sdk.dev) (`ai`, 6+) with Neon's `@neon/ai-sdk-provider` 1.0.0+. Follow the [gateway setup](vector-search.md#prepare-embeddings), then install the packages with `npm install @neon/ai-sdk-provider ai dotenv`:
+Use the [Vercel AI SDK](https://ai-sdk.dev) (`ai`, 6+) with Neon's `@neon/ai-sdk-provider` 1.0.0+. Follow the [gateway setup](vector-search.md#prepare-embeddings), then install the packages with `bun add @neon/ai-sdk-provider ai dotenv`:
 
 ```typescript
 import "dotenv/config";

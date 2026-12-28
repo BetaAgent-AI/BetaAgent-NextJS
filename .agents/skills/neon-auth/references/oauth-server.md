@@ -97,7 +97,7 @@ The user identity is the token's `sub`. Never trust a user id from tool argument
 Verify `iss` (the exact Auth URL of the branch) and `aud` (the exact MCP server URL) as well as the signature. All branches of a project share signing keys, so the signature alone does not identify the branch. `@neon/oauth` 0.3.0 or later (beta) does all three.
 
 ```bash
-npm install @neon/oauth @modelcontextprotocol/sdk@^1.30.0 hono
+bun add @neon/oauth @modelcontextprotocol/sdk@^1.30.0 hono
 ```
 
 On a Neon Function, the default export is a Hono app (see the `neon-functions` skill, [references/mcp.md](https://neon.com/docs/ai/skills/neon-functions/references/mcp.md)):
@@ -167,7 +167,7 @@ export default app;
 1. `neon neon-auth config oauth-server get` shows `enabled`, both pages, and the resource.
 2. `curl <issuer>/.well-known/oauth-authorization-server`: `issuer` equals the Auth URL.
 3. `curl -i <mcp-url>` without a token: 401 whose `WWW-Authenticate` points to the protected resource metadata, and that metadata names the issuer.
-4. Run the real flow with MCP Inspector (`npx @modelcontextprotocol/inspector`, Streamable HTTP, the MCP URL) or an MCP client such as Cursor or Claude. Expect: redirect to your login page, then your consent page, then a token, then a successful tool call.
+4. Run the real flow with MCP Inspector (`bunx @modelcontextprotocol/inspector`, Streamable HTTP, the MCP URL) or an MCP client such as Cursor or Claude. Expect: redirect to your login page, then your consent page, then a token, then a successful tool call.
 5. Confirm a tool returns data for the signed-in user only, and that a token for another resource or branch is rejected.
 6. For a managed client, run authorize with PKCE and `resource`, then exchange the code at the token endpoint.
 

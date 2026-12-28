@@ -10,7 +10,7 @@ Before you run a command here with `-y` or `--yes`, a global install, or a confi
 
 ## Path
 
-1. Install the CLI: `npm i -g neon@latest`
+1. Install the CLI: `bun add -g neon@latest`
 2. If `neon claim --help` does not list `create`, skip to [If neon claim is missing](#if-neon-claim-is-missing).
 3. Write a `neon.ts` that declares the services you need, or skip the file and pass `--service` on create. Postgres is always requested. Request Auth when login is needed. Request `data-api` only for PostgREST / Supabase database-client compatibility.
 4. Create the project: `neon claim create --env-pull` (add `--service auth` if there is no `neon.ts` and login is requested)
@@ -20,11 +20,11 @@ Before you run a command here with `-y` or `--yes`, a global install, or a confi
 Do not run `neon init --agent` or `neon auth` on this path; those need a human Neon account. `--api-key` and `--profile` are refused on `neon claim`.
 
 ```bash
-npm i -g neon@latest
+bun add -g neon@latest
 neon claim --help
 ```
 
-If that help lists `create` and you need Auth, `npm i @neon/config` and write `neon.ts`. Then `neon claim create --env-pull`.
+If that help lists `create` and you need Auth, `bun add @neon/config` and write `neon.ts`. Then `neon claim create --env-pull`.
 
 ```typescript
 import { defineConfig } from "@neon/config/v1";

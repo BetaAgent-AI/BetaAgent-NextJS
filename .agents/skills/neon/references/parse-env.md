@@ -3,7 +3,7 @@
 `@neon/env`'s `parseEnv` takes your `neon.ts` config object and returns a parsed, typed env object, validated against the services you declared. The shape of `env` follows your config, and missing variables are flagged with clear errors.
 
 ```bash
-npm i @neon/env
+bun add @neon/env
 ```
 
 ```typescript

@@ -79,7 +79,7 @@ export default defineConfig({
 ```
 
 ```bash
-npm run build:fn && neon deploy --env .env.local
+bun run build:fn && neon deploy --env .env.local
 neon functions deploy api --src dist/fn --no-bundle   # same thing, without neon.ts
 ```
 

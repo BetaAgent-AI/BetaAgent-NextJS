@@ -9,8 +9,8 @@ MCP's **streamable HTTP transport** is a plain `POST`/`GET` on a single endpoint
 Use the official [`@modelcontextprotocol/sdk`](https://github.com/modelcontextprotocol/typescript-sdk) for both the server and its Web Standard streamable HTTP transport. Neon Functions and Hono expose Web Standard `Request` and `Response` objects, so no transport adapter is needed. Tools query Postgres through Drizzle on a module-scope `pg` pool, exactly like any other function (see [Connecting to Postgres](postgres.md#connecting-to-postgres)).
 
 ```bash
-npm install @modelcontextprotocol/sdk@^1.30.0 hono zod drizzle-orm pg @neon/functions
-npm install -D @types/pg @types/node
+bun add @modelcontextprotocol/sdk@^1.30.0 hono zod drizzle-orm pg @neon/functions
+bun add -D @types/pg @types/node
 ```
 
 SDK 1.30.0 is the first version that sends SSE keep-alives, so pin at least that.
@@ -140,7 +140,7 @@ Your Neon Function is the **resource server**. `honoMcp` verifies the token's si
 This code replaces the main example's `createServer`, `app`, and routes. Keep its imports, pool, and `db`:
 
 ```bash
-npm install @neon/oauth
+bun add @neon/oauth
 ```
 
 ```typescript
@@ -246,7 +246,7 @@ This keeps the secret server-side, costs nothing to operate, and is trivial to r
 The official transport returns `406` when a POST's `Accept` header does not list both `application/json` and `text/event-stream`. If a client you must support lists only one of them, or sends `*/*` or no `Accept` header, swap in [`@hono/mcp`](https://github.com/honojs/middleware/tree/main/packages/mcp). It accepts any of those by default:
 
 ```bash
-npm install @hono/mcp
+bun add @hono/mcp
 ```
 
 Replace only the transport lines inside your existing `/mcp` handler. Keep its auth check and its server factory (`createUserServer(userId)` with OAuth):
@@ -274,4 +274,4 @@ Things to know before you use it:
 
 ## Testing
 
-Drive the server with any MCP client. [`mcporter`](https://github.com/openclaw/mcporter) is a quick CLI for it — `mcporter list <url>/mcp --schema` lists the tools and `mcporter call "<url>/mcp.<tool>" key=value` invokes one (`--allow-http` for a local `neon dev` URL). To wire it into a client interactively, `npx add-mcp <url>/mcp -a <agent>` writes the client config for you.
+Drive the server with any MCP client. [`mcporter`](https://github.com/openclaw/mcporter) is a quick CLI for it — `mcporter list <url>/mcp --schema` lists the tools and `mcporter call "<url>/mcp.<tool>" key=value` invokes one (`--allow-http` for a local `neon dev` URL). To wire it into a client interactively, `bunx add-mcp <url>/mcp -a <agent>` writes the client config for you.

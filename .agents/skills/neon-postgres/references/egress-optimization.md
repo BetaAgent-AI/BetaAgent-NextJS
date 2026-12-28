@@ -206,7 +206,7 @@ After applying fixes:
 To limit compute costs separately from egress, set a compute range and idle timeout in `neon.ts` for new throwaway branches:
 
 ```bash
-npm i @neon/config
+bun add @neon/config
 ```
 
 ```typescript
